@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapitre 3 : Méthodologie de Recherche - Smart Hospital System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #16a085;
+            --text-color: #1a1a1a;
+            --bg-color: #f8f9fa;
+            --paper-bg: #ffffff;
+            --uml-border: #2c3e50;
+            --uml-bg: #fdfdfd;
+        }
+
+        /* UML Styles */
+        .uml-container {
+            margin: 50px 0;
+            padding: 20px;
+            background: #fff;
+            border: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: auto;
+        }
+
+        .uml-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+
+        /* Global Theme */
+        body {
+            font-family: 'Libre Baskerville', serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .thesis-container {
+            max-width: 900px;
+            margin: 40px auto;
+            background: var(--paper-bg);
+            padding: 80px 100px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        @media print {
+            body { background-color: white !important; padding: 0 !important; margin: 0 !important; }
+            .thesis-container {
+                max-width: 100% !important; width: 100% !important;
+                margin: 0 !important; padding: 40px !important;
+                box-shadow: none !important; 
+                border: 3px solid #16a085 !important;
+                box-sizing: border-box;
+                min-height: 280mm;
+            }
+            @page { size: A4; margin: 1cm; }
+            h2 { page-break-before: auto; page-break-after: avoid; margin-top: 40px !important; border-left: 5px solid var(--accent-color) !important; }
+            h3 { page-break-after: avoid; margin-top: 30px !important; }
+            p { widows: 3; orphans: 3; margin-bottom: 20px !important; font-size: 12pt !important; }
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px double var(--primary-color);
+            margin-bottom: 80px;
+            padding-bottom: 50px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.4em;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8em;
+            color: var(--accent-color);
+            margin-top: 70px;
+            border-left: 8px solid var(--accent-color);
+            padding-left: 25px;
+            text-transform: uppercase;
+            background-color: #fcfcfc;
+            padding-top: 15px;
+            padding-bottom: 15px;
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4em;
+            color: var(--secondary-color);
+            margin-top: 50px;
+            font-weight: 600;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 12px;
+        }
+
+        p {
+            margin-bottom: 35px;
+            text-align: justify;
+            text-indent: 50px;
+            font-size: 1.15em;
+        }
+
+        ul { margin-bottom: 40px; padding-left: 70px; }
+        li { margin-bottom: 20px; font-size: 1.15em; }
+
+        .footer {
+            margin-top: 100px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9em;
+            color: #7f8c8d;
+            border-top: 2px solid #eee;
+            padding-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="thesis-container">
+        <header>
+            <h1>Chapitre 3 : Méthodologie de Recherche</h1>
+            <p style="text-indent: 0; text-align: center; margin-top: 20px; color: #7f8c8d; font-size: 1.2em; font-style: italic;">
+                Cadre Méthodologique, Analyse des Besoins et Conception du Système Hospitalier Intelligent
+            </p>
+        </header>
+
+        <h2>3.1 Introduction</h2>
+        <p>La réussite d'un projet informatique d'envergure, particulièrement dans le secteur critique de la santé, repose sur la rigueur de sa méthodologie de recherche. Ce chapitre constitue le pivot stratégique de notre travail, car il détaille le cadre scientifique de notre démarche. Une méthodologie bien structurée permet de transformer une vision conceptuelle en une réalité logicielle fonctionnelle, fiable et sécurisée.</p>
+
+        <h2>3.2 Approche méthodologique adoptée</h2>
+        <p>Pour mener à bien la conception et le développement de notre système hospitalier intelligent, nous avons opté pour une approche hybride, combinant les principes de la recherche-développement et une méthodologie de conception itérative [27]. Cette stratégie est la plus adaptée pour gérer la complexité inhérente à un système multi-applications interconnecté à une intelligence artificielle.</p>
+
+        <h2>3.3 Analyse des besoins</h2>
+        <p>L'analyse des besoins est l'étape la plus critique de la méthodologie. Nous avons mené une analyse granulaire pour définir les exigences spécifiques à chaque acteur de l'écosystème hospitalier (Patient, Médecin, Laboratoire, Administrateur), garantissant que le système répond aux défis réels de la gestion médicale moderne.</p>
+
+        <h2>3.4 Conception détaillée et modélisation UML</h2>
+        <p>La phase de conception constitue l'étape de transition entre l'analyse abstraite des besoins et la réalisation technique. Nous utilisons le langage de modélisation unifié (UML) pour formaliser l'architecture statique et dynamique de notre écosystème Smart Hospital. Cette modélisation garantit une cohérence totale entre les quatre applications et le socle de données centralisé.</p>
+
+        <h3>3.4.1 Diagramme de Classes : Structure Statique et Persistance</h3>
+        <p>Le diagramme de classes suivant expose la structure interne de notre base de données Appwrite et la hiérarchie des objets métiers. Il met en évidence l'héritage de la classe de base <strong>Utilisateur</strong> et la centralité du <strong>Patient</strong> dans l'écosystème, tout en détaillant les associations critiques avec le profil médical, les rendez-vous et les flux financiers.</p>
+
+        <div class="uml-container">
+            <div class="uml-title">Figure 3.1 : Diagramme de Classes Global (Écosystème Smart Hospital)</div>
+            <svg viewBox="0 0 850 650" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; font-family: 'Montserrat', sans-serif; background: #fff;">
+                <!-- Abstract User -->
+                <rect x="350" y="10" width="160" height="90" fill="#f4f4f4" stroke="#2c3e50" stroke-width="2"/>
+                <line x1="350" y1="40" x2="510" y2="40" stroke="#2c3e50" stroke-width="2"/>
+                <text x="365" y="30" font-weight="bold" font-size="12">«Abstract» Utilisateur</text>
+                <text x="360" y="60" font-size="10">- id: String</text>
+                <text x="360" y="75" font-size="10">- email: String</text>
+                <text x="360" y="90" font-size="10">- nom: String</text>
+
+                <!-- Inheritances -->
+                <path d="M430 100 V130 H150 V150" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+                <path d="M430 100 V130 H710 V150" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+                <path d="M430 100 V150" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
+                <polygon points="430,100 435,110 425,110" fill="#fff" stroke="#2c3e50" stroke-width="1"/>
+
+                <!-- Patient -->
+                <rect x="70" y="150" width="160" height="110" fill="#fff" stroke="#16a085" stroke-width="2"/>
+                <line x1="70" y1="180" x2="230" y2="180" stroke="#16a085" stroke-width="2"/>
+                <text x="125" y="170" font-weight="bold" font-size="12">Patient</text>
+                <text x="80" y="200" font-size="10">- codeQR: String</text>
+                <text x="80" y="215" font-size="10">- photoUrl: String</text>
+                <line x1="70" y1="225" x2="230" y2="225" stroke="#16a085" stroke-width="1"/>
+                <text x="80" y="240" font-size="10">+ solliciterRDV()</text>
+                <text x="80" y="255" font-size="10">+ telechargerPDF()</text>
+
+                <!-- Medecin -->
+                <rect x="350" y="150" width="160" height="110" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+                <line x1="350" y1="180" x2="510" y2="180" stroke="#2c3e50" stroke-width="2"/>
+                <text x="400" y="170" font-weight="bold" font-size="12">Medecin</text>
+                <text x="360" y="200" font-size="10">- specialite: String</text>
+                <text x="360" y="215" font-size="10">- estVerifie: Boolean</text>
+                <line x1="350" y1="225" x2="510" y2="225" stroke="#2c3e50" stroke-width="1"/>
+                <text x="360" y="240" font-size="10">+ prescrire()</text>
+                <text x="360" y="255" font-size="10">+ gererRDV()</text>
+
+                <!-- Admin/Labo -->
+                <rect x="630" y="150" width="160" height="80" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+                <text x="640" y="170" font-weight="bold" font-size="11">Admin / Laborantin</text>
+                <text x="640" y="200" font-size="10">- role: String</text>
+                <text x="640" y="215" font-size="10">+ validerPaiement()</text>
+
+                <!-- Profil Medical -->
+                <rect x="70" y="320" width="160" height="120" fill="#e8f6f3" stroke="#16a085" stroke-width="1.5"/>
+                <text x="85" y="340" font-weight="bold" font-size="11">ProfilMedical</text>
+                <text x="80" y="360" font-size="10">- groupeSanguin: String</text>
+                <text x="80" y="375" font-size="10">- allergies: List</text>
+                <text x="80" y="390" font-size="10">- poids: Double</text>
+                <text x="80" y="405" font-size="10">- taille: Double</text>
+                <text x="80" y="420" font-size="10">- contactUrgence: String</text>
+
+                <!-- RendezVous -->
+                <rect x="350" y="320" width="160" height="110" fill="#fff" stroke="#2c3e50" stroke-width="1.5"/>
+                <text x="385" y="340" font-weight="bold" font-size="11">RendezVous</text>
+                <text x="360" y="360" font-size="10">- date: DateTime</text>
+                <text x="360" y="375" font-size="10">- heure: String</text>
+                <text x="360" y="390" font-size="10">- motif: String</text>
+                <text x="360" y="405" font-size="10">- statut: Enum</text>
+
+                <!-- Facture -->
+                <rect x="630" y="320" width="160" height="90" fill="#fff" stroke="#2c3e50" stroke-width="1.5"/>
+                <text x="675" y="340" font-weight="bold" font-size="11">Facture</text>
+                <text x="640" y="360" font-size="10">- montant: Double</text>
+                <text x="640" y="375" font-size="10">- date: DateTime</text>
+                <text x="640" y="390" font-size="10">- estPayee: Boolean</text>
+
+                <!-- AnalyseLabo -->
+                <rect x="350" y="500" width="180" height="130" fill="#fef5e7" stroke="#e67e22" stroke-width="2"/>
+                <text x="385" y="520" font-weight="bold" font-size="11">AnalyseLabo (KNN [11])</text>
+                <text x="360" y="540" font-size="10">- parametres: Map</text>
+                <text x="360" y="555" font-size="10">- predictionIA: String</text>
+                <text x="360" y="570" font-size="10">- confiance: Double</text>
+                <text x="360" y="585" font-size="10">- statutPaiement: Bool</text>
+                <line x1="350" y1="595" x2="530" y2="595" stroke="#e67e22" stroke-width="1"/>
+                <text x="360" y="610" font-size="10">+ appelerAPI_Flask()</text>
+
+                <!-- Relations -->
+                <line x1="150" y1="260" x2="150" y2="320" stroke="#2c3e50" stroke-width="1.2"/>
+                <text x="155" y="290" font-size="9">1 -- 1</text>
+                
+                <line x1="230" y1="200" x2="350" y2="350" stroke="#2c3e50" stroke-width="1.2"/>
+                <text x="250" y="260" font-size="9">1 -- *</text>
+
+                <line x1="430" y1="260" x2="430" y2="320" stroke="#2c3e50" stroke-width="1.2"/>
+                <text x="435" y="290" font-size="9">1 -- *</text>
+
+                <line x1="230" y1="220" x2="630" y2="350" stroke="#2c3e50" stroke-width="1.2"/>
+                <text x="550" y="270" font-size="9">1 -- *</text>
+
+                <line x1="430" y1="430" x2="430" y2="500" stroke="#2c3e50" stroke-width="1.2"/>
+                <text x="435" y="470" font-size="9">1 -- 1</text>
+            </svg>
+        </div>
+
+        <h3>3.4.2 Diagramme de Séquence : Flux Complet de Soin et Diagnostic</h3>
+        <p>Ce diagramme modélise les interactions temporelles entre les six composants majeurs du système. Il illustre le parcours fluide d'un patient, de la prise de rendez-vous initiale à la réception du diagnostic assisté par intelligence artificielle.</p>
+
+        <div class="uml-container">
+            <div class="uml-title">Figure 3.2 : Diagramme de Séquence (Cycle de Vie du Diagnostic)</div>
+            <svg viewBox="0 0 850 550" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; font-family: 'Montserrat', sans-serif;">
+                <!-- Headers -->
+                <rect x="10" y="10" width="80" height="40" fill="#eee" stroke="#2c3e50"/>
+                <text x="25" y="35" font-weight="bold" font-size="10">Patient</text>
+                <rect x="140" y="10" width="80" height="40" fill="#eee" stroke="#2c3e50"/>
+                <text x="155" y="35" font-weight="bold" font-size="10">Admin</text>
+                <rect x="310" y="10" width="80" height="40" fill="#eee" stroke="#2c3e50"/>
+                <text x="325" y="35" font-weight="bold" font-size="10">Docteur</text>
+                <rect x="480" y="10" width="80" height="40" fill="#eee" stroke="#2c3e50"/>
+                <text x="495" y="35" font-weight="bold" font-size="10">Appwrite</text>
+                <rect x="640" y="10" width="80" height="40" fill="#eee" stroke="#2c3e50"/>
+                <text x="655" y="35" font-weight="bold" font-size="10">Labo</text>
+                <rect x="760" y="10" width="80" height="40" fill="#fef5e7" stroke="#e67e22"/>
+                <text x="775" y="35" font-weight="bold" font-size="10">IA Flask</text>
+
+                <!-- Lifelines -->
+                <line x1="50" y1="50" x2="50" y2="520" stroke="#2c3e50" stroke-dasharray="5,5"/>
+                <line x1="180" y1="50" x2="180" y2="520" stroke="#2c3e50" stroke-dasharray="5,5"/>
+                <line x1="350" y1="50" x2="350" y2="520" stroke="#2c3e50" stroke-dasharray="5,5"/>
+                <line x1="520" y1="50" x2="520" y2="520" stroke="#2c3e50" stroke-dasharray="5,5"/>
+                <line x1="680" y1="50" x2="680" y2="520" stroke="#2c3e50" stroke-dasharray="5,5"/>
+                <line x1="800" y1="50" x2="800" y2="520" stroke="#2c3e50" stroke-dasharray="5,5"/>
+
+                <!-- Messages -->
+                <line x1="50" y1="80" x2="350" y2="80" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <text x="70" y="75" font-size="9">1. Demande de RDV</text>
+
+                <line x1="350" y1="110" x2="520" y2="110" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <text x="360" y="105" font-size="9">2. Accepter & Créer Facture</text>
+
+                <line x1="520" y1="140" x2="50" y2="140" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <text x="70" y="135" font-size="9">3. Notification Paiement Requis</text>
+
+                <line x1="50" y1="170" x2="180" y2="170" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <text x="60" y="165" font-size="9">4. Règlement & Scan QR Code</text>
+
+                <line x1="180" y1="200" x2="520" y2="200" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <text x="200" y="195" font-size="9">5. Validation Paiement (Facture payée)</text>
+
+                <line x1="350" y1="240" x2="680" y2="240" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <text x="370" y="235" font-size="9">6. Prescription d'Analyses biologiques</text>
+
+                <line x1="680" y1="280" x2="520" y2="280" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <text x="540" y="275" font-size="9">7. Saisie Paramètres Médicaux</text>
+
+                <line x1="520" y1="320" x2="800" y2="320" stroke="#e67e22" marker-end="url(#arrowhead)"/>
+                <text x="550" y="315" font-size="9" fill="#e67e22">8. Requête Diagnostic (KNN API)</text>
+
+                <line x1="800" y1="350" x2="520" y2="350" stroke="#e67e22" stroke-dasharray="3,2" marker-end="url(#arrowhead)"/>
+                <text x="550" y="345" font-size="9" fill="#e67e22">9. Résultat Prédiction + Score (%)</text>
+
+                <line x1="520" y1="390" x2="350" y2="390" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <text x="370" y="385" font-size="9">10. Notification Dossier Disponible</text>
+
+                <line x1="350" y1="430" x2="50" y2="430" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <text x="70" y="425" font-size="9">11. Ordonnance & Rapport PDF disponibles</text>
+                
+                <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+                        <polygon points="0 0, 10 3.5, 0 7" fill="#2c3e50" />
+                    </marker>
+                </defs>
+            </svg>
+        </div>
+
+        <h3>3.4.3 Diagramme d'Activité : Logique Décisionnelle et Financière</h3>
+        <p>Ce diagramme illustre le flux opérationnel du système, en mettant l'accent sur les points de décision critiques, notamment la validation des paiements avant la réalisation des actes techniques de laboratoire.</p>
+
+        <div class="uml-container">
+            <div class="uml-title">Figure 3.3 : Diagramme d'Activité (Workflow Hospitalier)</div>
+            <svg viewBox="0 0 400 650" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; font-family: 'Montserrat', sans-serif;">
+                <circle cx="200" cy="30" r="10" fill="#2c3e50"/>
+                
+                <rect x="125" y="60" width="150" height="40" rx="10" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+                <text x="145" y="85" font-size="10">Consultation Médicale</text>
+                
+                <rect x="125" y="130" width="150" height="40" rx="10" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+                <text x="142" y="155" font-size="10">Prescription Analyses</text>
+
+                <polygon points="200,200 240,240 200,280 160,240" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+                <text x="175" y="245" font-size="9">Payé ?</text>
+
+                <rect x="10" y="220" width="120" height="40" rx="10" fill="#f9ebea" stroke="#c0392b" stroke-width="1.5"/>
+                <text x="25" y="245" font-size="9">Règlement à l'Admin</text>
+
+                <rect x="125" y="320" width="150" height="40" rx="10" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+                <text x="145" y="345" font-size="10">Saisie Laboratoire</text>
+
+                <rect x="125" y="400" width="150" height="40" rx="10" fill="#fef5e7" stroke="#e67e22" stroke-width="2"/>
+                <text x="145" y="425" font-size="10">Traitement IA KNN</text>
+
+                <rect x="125" y="480" width="150" height="40" rx="10" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+                <text x="145" y="505" font-size="10">Validation Finale</text>
+
+                <rect x="125" y="560" width="150" height="40" rx="10" fill="#fff" stroke="#2c3e50" stroke-width="2"/>
+                <text x="142" y="585" font-size="10">Notification Patient</text>
+
+                <circle cx="200" cy="630" r="12" fill="none" stroke="#2c3e50" stroke-width="2"/>
+                <circle cx="200" cy="630" r="8" fill="#2c3e50"/>
+
+                <!-- Arrows -->
+                <path d="M 200 40 V 60" fill="none" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <path d="M 200 100 V 130" fill="none" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <path d="M 200 170 V 200" fill="none" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <path d="M 160 240 H 130" fill="none" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <text x="140" y="235" font-size="9">Non</text>
+                <path d="M 70 260 V 300 H 200 V 320" fill="none" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <path d="M 200 280 V 320" fill="none" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <text x="205" y="300" font-size="9">Oui</text>
+                <path d="M 200 360 V 400" fill="none" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <path d="M 200 440 V 480" fill="none" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <path d="M 200 520 V 560" fill="none" stroke="#2c3e50" marker-end="url(#arrowhead)"/>
+                <path d="M 200 600 V 618" fill="none" stroke="#2c3e50" marker-end="url arrowhead)"/>
+            </svg>
+        </div>
+
+        <h2>3.5 Conclusion du chapitre</h2>
+        <p>Ce chapitre a permis de poser le cadre méthodologique et de formaliser la conception de notre écosystème. Grâce à une analyse rigoureuse des besoins et une modélisation UML exhaustive, nous avons transformé une problématique complexe en un système structuré prêt pour l'implémentation, dont les résultats seront détaillés dans le chapitre suivant.</p>
+
+        <div class="footer">
+            <p>&copy; 2026 Smart Hospital Project - ISLEM DJERIDI. Document confidentiel.</p>
+        </div>
+    </div>
+</body>
+</html>

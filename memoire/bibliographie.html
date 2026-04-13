@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliographie - Smart Hospital System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #2980b9;
+            --text-color: #1a1a1a;
+            --bg-color: #f8f9fa;
+            --paper-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Libre Baskerville', serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .thesis-container {
+            max-width: 950px;
+            margin: 40px auto;
+            background: var(--paper-bg);
+            padding: 80px 100px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            border-radius: 2px;
+        }
+
+        @media print {
+            body { background-color: white !important; padding: 0 !important; margin: 0 !important; }
+            .thesis-container {
+                max-width: 100% !important; width: 100% !important;
+                margin: 0 !important; padding: 40px !important;
+                box-shadow: none !important; 
+                border: 3px solid #2c3e50 !important;
+                box-sizing: border-box;
+                min-height: 280mm;
+            }
+            @page { size: A4; margin: 1cm; }
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px double var(--primary-color);
+            margin-bottom: 50px;
+            padding-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5em;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5em;
+            color: var(--accent-color);
+            margin-top: 40px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        .bib-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .bib-item {
+            margin-bottom: 20px;
+            padding-left: 40px;
+            text-indent: -40px;
+            text-align: justify;
+            font-size: 1.1em;
+        }
+
+        .author { font-weight: bold; }
+        .title { font-style: italic; }
+        .year { font-weight: bold; }
+        .url { color: #2980b9; word-break: break-all; font-size: 0.9em; }
+
+        .footer {
+            margin-top: 80px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9em;
+            color: #7f8c8d;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="thesis-container">
+        <header>
+            <h1>Bibliographie</h1>
+        </header>
+
+        <h2>I. Ouvrages et Livres</h2>
+        <ul class="bib-list">
+            <li class="bib-item">
+                <span class="author">Aurelien, G.</span> (<span class="year">2019</span>). 
+                <span class="title">Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow: Concepts, Tools, and Techniques to Build Intelligent Systems</span>. O'Reilly Media.
+            </li>
+            <li class="bib-item">
+                <span class="author">Windmill, E.</span> (<span class="year">2020</span>). 
+                <span class="title">Flutter in Action</span>. Manning Publications.
+            </li>
+            <li class="bib-item">
+                <span class="author">Grinberg, M.</span> (<span class="year">2018</span>). 
+                <span class="title">Flask Web Development: Developing Web Applications with Python</span>. O'Reilly Media.
+            </li>
+            <li class="bib-item">
+                <span class="author">Shortliffe, E. H., & Cimino, J. J.</span> (<span class="year">2014</span>). 
+                <span class="title">Biomedical Informatics: Computer Applications in Health Care and Biomedicine</span>. Springer.
+            </li>
+        </ul>
+
+        <h2>II. Articles Scientifiques et Rapports</h2>
+        <ul class="bib-list">
+            <li class="bib-item">
+                <span class="author">Bhattacharya, S., et al.</span> (<span class="year">2021</span>). 
+                <span class="title">"Smart Health: A Context-Aware Health Monitoring System Using Cloud and Mobile Computing"</span>. Journal of Medical Systems.
+            </li>
+            <li class="bib-item">
+                <span class="author">Kaur, P., & Sharma, M.</span> (<span class="year">2022</span>). 
+                <span class="title">"Diagnosis of Diseases using K-Nearest Neighbor Algorithm: A Review"</span>. International Journal of Computer Applications.
+            </li>
+            <li class="bib-item">
+                <span class="author">Mell, P., & Grance, T.</span> (<span class="year">2011</span>). 
+                <span class="title">"The NIST Definition of Cloud Computing"</span>. National Institute of Standards and Technology (NIST).
+            </li>
+        </ul>
+
+        <h2>III. Documentation Technique et Webographie</h2>
+        <ul class="bib-list">
+            <li class="bib-item">
+                <span class="author">Google Flutter Documentation.</span> 
+                <span class="title">"Build multi-platform apps with a single codebase"</span>. 
+                <span class="url">https://docs.flutter.dev/</span>
+            </li>
+            <li class="bib-item">
+                <span class="author">Appwrite Team.</span> 
+                <span class="title">"Appwrite Documentation: Backend as a Service for Web & Mobile"</span>. 
+                <span class="url">https://appwrite.io/docs</span>
+            </li>
+            <li class="bib-item">
+                <span class="author">Python Software Foundation.</span> 
+                <span class="title">"Flask: A lightweight WSGI web application framework"</span>. 
+                <span class="url">https://flask.palletsprojects.com/</span>
+            </li>
+            <li class="bib-item">
+                <span class="author">World Health Organization (WHO).</span> 
+                <span class="title">"Digital Health: Data and Digital Transformation in Healthcare"</span>. 
+                <span class="url">https://www.who.int/health-topics/digital-health</span>
+            </li>
+            <li class="bib-item">
+                <span class="author">Dart Language.</span> 
+                <span class="title">"Language Tour and Official Specification"</span>. 
+                <span class="url">https://dart.dev/guides/language/language-tour</span>
+            </li>
+        </ul>
+
+        <h2>IV. Normes et Sécurité</h2>
+        <ul class="bib-list">
+            <li class="bib-item">
+                <span class="author">Health Insurance Portability and Accountability Act (HIPAA).</span> 
+                <span class="title">"Standards for Privacy of Individually Identifiable Health Information"</span>.
+            </li>
+            <li class="bib-item">
+                <span class="author">ISO/IEC 27001.</span> 
+                <span class="title">"Information technology — Security techniques — Information security management systems"</span>.
+            </li>
+        </ul>
+
+        <div class="footer">
+            <p>&copy; 2026 Smart Hospital Project. Bibliographie Générale.</p>
+        </div>
+    </div>
+</body>
+</html>

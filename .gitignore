@@ -1,0 +1,28 @@
+# Flutter & Dart
+**/build/
+**/.dart_tool/
+**/.packages
+**/.pub-cache/
+**/.pub/
+**/pubspec.lock
+
+# Android
+**/android/.gradle/
+**/android/local.properties
+**/android/app/build.gradle.kts.lock
+**/*.apk
+**/*.aab
+**/*.jks
+
+# Logs
+*.log
+**/firebase-debug.log
+
+# IDEs
+**/.idea/
+**/.vscode/
+**/*.iml
+
+# System
+.DS_Store
+Thumbs.db

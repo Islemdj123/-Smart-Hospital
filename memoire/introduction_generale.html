@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction Générale - Smart Hospital System</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #2980b9;
+            --text-color: #1a1a1a;
+            --bg-color: #f8f9fa;
+            --paper-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Libre Baskerville', serif;
+            line-height: 1.8;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 20px;
+        }
+
+        .thesis-container {
+            max-width: 950px;
+            margin: 40px auto;
+            background: var(--paper-bg);
+            padding: 80px 100px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            border-radius: 2px;
+            position: relative;
+        }
+
+        @media print {
+            body { background-color: white !important; padding: 0 !important; margin: 0 !important; }
+            .thesis-container {
+                max-width: 100% !important; width: 100% !important;
+                margin: 0 !important; padding: 40px !important;
+                box-shadow: none !important; 
+                border: 3px solid #2c3e50 !important;
+                box-sizing: border-box;
+                min-height: 280mm;
+            }
+            @page { size: A4; margin: 1cm; }
+            h1, h2, h3 { page-break-after: avoid; }
+            p { widows: 3; orphans: 3; margin-bottom: 20px !important; font-size: 12pt !important; text-align: justify; }
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 3px double var(--primary-color);
+            margin-bottom: 60px;
+            padding-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.8em;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            margin: 0;
+        }
+
+        h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8em;
+            color: var(--accent-color);
+            margin-top: 50px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.4em;
+            color: var(--secondary-color);
+            margin-top: 35px;
+            font-style: italic;
+        }
+
+        p {
+            margin-bottom: 30px;
+            text-align: justify;
+            text-indent: 50px;
+            font-size: 1.15em;
+        }
+
+        .highlight {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .footer {
+            margin-top: 100px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9em;
+            color: #7f8c8d;
+            border-top: 2px solid #eee;
+            padding-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="thesis-container">
+        <header>
+            <h1>Introduction Générale</h1>
+        </header>
+
+        <h2>1. Contexte général de la transformation numérique</h2>
+        <p>Le XXIe siècle est marqué par une mutation paradigmatique sans précédent, souvent qualifiée de quatrième révolution industrielle. Cette ère, dominée par l'omniprésence du numérique, a radicalement transformé la structure même de nos sociétés, de nos économies et de nos interactions humaines. La convergence des technologies de l'information, des télécommunications et de la puissance de calcul a engendré un flux massif et constant de données, redéfinissant les processus de décision dans tous les secteurs d'activité.</p>
+        
+        <p>L'informatique, autrefois confinée à des fonctions de calcul spécialisées, est devenue le système nerveux central des organisations modernes. L'émergence du <span class="highlight">Cloud Computing</span> a brisé les barrières physiques du stockage et du traitement des données, offrant une élasticité et une accessibilité jusqu'alors inimaginables. Parallèlement, l'explosion de l'informatique mobile a placé la puissance de traitement directement entre les mains des individus, créant une culture de l'immédiateté et de la connectivité permanente.</p>
+
+        <p>Dans ce vaste panorama de numérisation globale, aucune institution n'est épargnée. Les gouvernements, les industries financières et les systèmes éducatifs ont dû se réinventer pour survivre et rester efficaces. Cependant, c'est peut-être dans le domaine de la gestion des infrastructures complexes, comme celles des services publics, que la transformation numérique offre les perspectives les plus prometteuses et les plus nécessaires.</p>
+
+        <h2>2. Importance de la digitalisation dans le domaine de la santé</h2>
+        <p>S'il est un secteur où l'innovation technologique revêt un caractère vital, c'est indiscutablement celui de la santé. La digitalisation des soins, ou <span class="highlight">e-Santé</span>, ne représente pas seulement une amélioration de confort administratif, mais constitue un levier stratégique pour la survie et l'efficacité des systèmes de santé publique [15]. L'importance de cette transition numérique repose sur plusieurs piliers fondamentaux.</p>
+
+        <p>Premièrement, la centralisation et la pérennité de l'information médicale. Dans un système de santé digitalisé, le dossier patient n'est plus une pile de papiers susceptibles d'être perdus ou mal interprétés, mais un actif numérique structuré, sécurisé et accessible instantanément par les professionnels autorisés. Cette disponibilité de l'information réduit drastiquement les risques d'erreurs médicales dues à une méconnaissance des antécédents, des allergies ou des traitements en cours.</p>
+
+        <p>Deuxièmement, la digitalisation favorise une démocratisation de l'accès aux soins. Grâce aux applications mobiles et aux plateformes connectées, le patient devient un acteur proactif de sa propre santé. Il peut suivre ses constantes, consulter ses résultats de laboratoire et interagir avec ses médecins sans les contraintes géographiques ou temporelles classiques. Enfin, l'intégration de technologies avancées comme l'intelligence artificielle permet de transformer la donnée brute en connaissance clinique, ouvrant la voie à une médecine préventive et personnalisée.</p>
+
+        <h2>3. Problématique de la gestion des systèmes hospitaliers</h2>
+        <p>Malgré les avancées technologiques globales, force est de constater que de nombreux établissements hospitaliers continuent de fonctionner selon des modèles organisationnels hérités du siècle dernier. Cette persistance des méthodes traditionnelles engendre une multitude de problèmes critiques qui compromettent la qualité des soins et l'efficacité opérationnelle.</p>
+
+        <p>La problématique majeure réside dans la fragmentation et l'opacité des flux d'information. Actuellement, la communication entre le patient, le médecin traitant, le laboratoire d'analyses et l'administration est souvent hachée, dépendante de supports physiques (ordonnances papier, carnets de santé) ou de systèmes informatiques isolés qui ne communiquent pas entre eux. Cette absence d'interopérabilité entraîne des délais de diagnostic prolongés, des redondances inutiles dans les examens et une charge administrative étouffante pour le personnel soignant.</p>
+
+        <p>De plus, la gestion manuelle des rendez-vous et de la facturation est une source constante d'erreurs et de frustration, tant pour les patients que pour les gestionnaires. La sécurité des données sensibles est également mise à mal par des processus de stockage archaïques. Enfin, le manque d'outils d'aide à la décision en temps réel prive les médecins d'un soutien technologique qui pourrait s'avérer crucial lors de l'interprétation de résultats biologiques complexes.</p>
+
+        <h2>4. Motivation du travail</h2>
+        <p>La motivation principale de ce projet de recherche et développement réside dans la volonté de combler le fossé technologique existant entre les capacités actuelles de l'informatique moderne et les besoins réels du terrain hospitalier. Nous sommes convaincus que les technologies mobiles, couplées à l'intelligence artificielle et au Cloud, ne sont pas des gadgets, mais des outils de transformation capables de sauver des vies et d'optimiser les ressources publiques.</p>
+
+        <p>Le défi de concevoir un système qui soit à la fois extrêmement complexe techniquement en arrière-plan, mais simple et intuitif en surface pour un médecin ou un patient âgé, a été un moteur puissant tout au long de ce travail. Nous avons été motivés par l'idée de créer un <span class="highlight">écosystème holistique</span>, où la technologie s'efface devant le service rendu, garantissant une fluidité totale de l'admission à la guérison.</p>
+
+        <p>Sur le plan scientifique, l'intégration d'algorithmes d'apprentissage automatique dans une architecture mobile distribuée constitue un terrain d'expérimentation passionnant. L'application de l'algorithme KNN (K-Nearest Neighbors) à des données biologiques réelles pour fournir une aide au diagnostic représente une opportunité concrète de démontrer l'utilité pratique de l'intelligence artificielle dans notre quotidien [11].</p>
+
+        <h2>5. Objectifs de la recherche</h2>
+        <p>Le présent mémoire se fixe pour objectif général la conception et le développement d'un écosystème hospitalier intelligent, capable de fédérer tous les acteurs de la santé autour d'une plateforme unique et cohérente. Pour structurer notre démarche, nous avons défini plusieurs objectifs spécifiques :</p>
+
+        <h3>5.1. Objectifs techniques</h3>
+        <ul>
+            <li>Développer une architecture multi-applications robuste et scalable en utilisant le framework <span class="highlight">Flutter</span> pour garantir une expérience utilisateur fluide sur Android et iOS.</li>
+            <li>Implémenter un backend centralisé sur <span class="highlight">Appwrite Cloud</span> assurant la persistance, la sécurité et la disponibilité des données médicales 24h/24.</li>
+            <li>Concevoir un moteur d'intelligence artificielle via une API <span class="highlight">Python Flask</span> capable de fournir des prédictions diagnostiques fiables.</li>
+        </ul>
+
+        <h3>5.2. Objectifs fonctionnels</h3>
+        <ul>
+            <li>Automatiser le cycle de vie complet du patient : de la prise de rendez-vous en ligne à la réception des résultats d'analyses et des ordonnances numériques.</li>
+            <li>Faciliter le travail des médecins par un accès instantané au profil complet du patient et une aide au diagnostic automatisée.</li>
+            <li>Optimiser les processus de laboratoire en intégrant la saisie des résultats biologiques avec un calcul automatique des indices de santé.</li>
+            <li>Garantir la transparence administrative et financière grâce à un module de facturation et de validation des paiements en temps réel.</li>
+        </ul>
+
+        <h2>6. Présentation générale de la solution proposée</h2>
+        <p>Pour répondre aux défis identifiés, nous proposons une solution intégrée baptisée <span class="highlight">"Smart Hospital System"</span>. Contrairement aux logiciels monolithiques classiques, notre système est un écosystème composé de quatre applications mobiles interdépendantes, chacune spécialisée pour un profil d'utilisateur spécifique :</p>
+
+        <p>1. <span class="highlight">Hospital App (Patient)</span> : Véritable interface d'autonomie, elle permet au patient de gérer ses rendez-vous, de consulter ses documents médicaux (ordonnances, rapports) au format PDF, et de suivre l'évolution de sa santé grâce aux prédictions de l'IA. Elle intègre également un Code QR unique pour une identification rapide.</p>
+
+        <p>2. <span class="highlight">Doctor App (Médecin)</span> : Un poste de travail mobile permettant au praticien de consulter les dossiers, de prescrire des analyses, de valider des diagnostics suggérés par l'IA et de gérer son agenda de manière dynamique.</p>
+
+        <p>3. <span class="highlight">Laboratory App (Labo)</span> : Un outil de saisie et de transmission technique. Il permet au laborantin de recevoir les demandes d'analyses, de saisir les résultats biologiques et de déclencher instantanément l'analyse intelligente des données.</p>
+
+        <p>4. <span class="highlight">Admin App (Administration)</span> : Le centre de gouvernance du système. Il assure la gestion des comptes utilisateurs, la supervision financière (validation des factures) et l'arbitrage des plannings hospitaliers.</p>
+
+        <p>Le cœur battant de cet écosystème est un modèle de <span class="highlight">Machine Learning (KNN)</span>. Cet algorithme compare les données biologiques saisies avec une vaste base de données historique pour suggérer un diagnostic probable (ex: hypertension, diabète, anémie), agissant ainsi comme un second avis médical automatisé.</p>
+
+        <h2>7. Organisation du mémoire</h2>
+        <p>Le présent manuscrit est organisé en quatre chapitres principaux, suivant une progression logique allant de la théorie à la réalisation pratique :</p>
+
+        <p><span class="highlight">Chapitre 1 : Problématique de recherche</span>. Ce chapitre définit le cadre de l'étude, analyse les lacunes des systèmes actuels et pose les bases conceptuelles de notre projet en définissant les objectifs et les hypothèses de travail.</p>
+
+        <p><span class="highlight">Chapitre 2 : Revue de littérature</span>. Il constitue l'ancrage théorique du projet. Nous y explorons l'état de l'art des systèmes d'information hospitaliers, les principes du Cloud Computing (modèle BaaS), et les fondements mathématiques de l'intelligence artificielle appliquée à la médecine.</p>
+
+        <p><span class="highlight">Chapitre 3 : Méthodologie de recherche</span>. Ce chapitre détaille notre approche de conception. Il présente l'analyse des besoins, la spécification des exigences et la modélisation UML exhaustive (diagrammes de classes, de séquence et d'activité) qui a guidé le développement.</p>
+
+        <p><span class="highlight">Chapitre 4 : Implémentation et résultats</span>. Enfin, ce dernier chapitre expose la réalisation concrète du système. Il décrit l'environnement de développement, présente les interfaces finales des quatre applications et analyse les performances de notre modèle d'IA ainsi que les résultats des tests fonctionnels.</p>
+
+        <p>Nous conclurons ce travail par une synthèse des apports techniques et fonctionnels de notre système, tout en ouvrant des perspectives sur les évolutions futures de la santé intelligente.</p>
+
+        <div class="footer">
+            <p>&copy; 2026 Smart Hospital Project - ISLEM DJERIDI. Thèse de fin d'études.</p>
+        </div>
+    </div>
+</body>
+</html>
