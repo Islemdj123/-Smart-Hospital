@@ -9,5 +9,7 @@ class AppwriteConfig {
   static const String collectionInvoicesId = 'invoices';
   static const String collectionHospitalSettingsId = 'hospitalsettings';
   static const String collectionNotificationsId = 'notifications';
+  static const String collectionAnnouncementsId = 'announcements';
   static const String bucketMedicalDocsId = '69481de6002a464e0989';
+  static const String bucketAnnouncementsId = 'announcements_bucket';
 }

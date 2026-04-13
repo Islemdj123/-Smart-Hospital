@@ -325,6 +325,9 @@ class _AdminDashboardScreenState extends State<AdminDashboardScreen> {
                   _buildSidebarItem(Icons.event_note_rounded, 'إدارة المواعيد', false, onTap: () {
                     context.go('/appointments');
                   }),
+                  _buildSidebarItem(Icons.announcement_rounded, 'إدارة الإعلانات', false, onTap: () {
+                    context.go('/announcements');
+                  }),
                   _buildSidebarSection('الإعدادات'),
                   _buildSidebarItem(Icons.analytics_rounded, 'إعدادات الأسعار', false, onTap: () {
                     context.go('/pricing');

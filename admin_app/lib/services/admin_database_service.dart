@@ -8,6 +8,7 @@ import '../models/appointment.dart';
 import '../models/pricing_setting.dart';
 import '../models/invoice.dart';
 import '../models/hospital_settings.dart';
+import '../models/announcement.dart';
 import 'appwrite_config.dart';
 import 'notification_service.dart';
 import 'password_generator.dart';
@@ -490,6 +491,74 @@ class AdminDatabaseService {
       );
     } catch (e) {
       throw Exception('Error updating appointment status: $e');
+    }
+  }
+
+  Future<void> deleteAnnouncement(String id) async {
+    try {
+      await _db.deleteDocument(
+        databaseId: AppwriteConfig.databaseId,
+        collectionId: AppwriteConfig.collectionAnnouncementsId,
+        documentId: id,
+      );
+    } catch (e) {
+      throw Exception('Error deleting announcement: $e');
+    }
+  }
+
+  // Announcement Management
+  Future<String?> uploadAnnouncementImage(File file) async {
+    try {
+      final res = await _storage.createFile(
+        bucketId: AppwriteConfig.bucketAnnouncementsId,
+        fileId: ID.unique(),
+        file: InputFile.fromPath(path: file.path),
+      );
+      return '${AppwriteConfig.endpoint}/storage/buckets/${AppwriteConfig.bucketAnnouncementsId}/files/${res.$id}/view?project=${AppwriteConfig.projectId}';
+    } catch (e) {
+      print('Error uploading announcement image: $e');
+      return null;
+    }
+  }
+
+  Future<void> createAnnouncement({
+    required String title,
+    required String content,
+    String? imageUrl,
+  }) async {
+    try {
+      await _db.createDocument(
+        databaseId: AppwriteConfig.databaseId,
+        collectionId: AppwriteConfig.collectionAnnouncementsId,
+        documentId: ID.unique(),
+        data: {
+          'title': title,
+          'content': content,
+          'imageUrl': imageUrl,
+        },
+        permissions: [
+          Permission.read(Role.any()),
+          Permission.write(Role.any()), // Allow public write for admin (can be restricted later)
+        ],
+      );
+    } catch (e) {
+      throw Exception('Error creating announcement: $e');
+    }
+  }
+
+  Future<List<Announcement>> getAnnouncements() async {
+    try {
+      final res = await _db.listDocuments(
+        databaseId: AppwriteConfig.databaseId,
+        collectionId: AppwriteConfig.collectionAnnouncementsId,
+        queries: [Query.orderDesc('\$createdAt')],
+      );
+      return res.documents
+          .map((doc) => Announcement.fromMap({...doc.data, '\$id': doc.$id, '\$createdAt': doc.$createdAt}))
+          .toList();
+    } catch (e) {
+      print('Error fetching announcements: $e');
+      return [];
     }
   }
 

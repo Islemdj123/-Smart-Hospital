@@ -13,6 +13,7 @@ import 'screens/pricing_management_screen.dart';
 import 'screens/branding_settings_screen.dart';
 import 'screens/medical_records_screen.dart';
 import 'screens/patient_registration_screen.dart';
+import 'screens/announcements_management_screen.dart';
 import 'providers/auth_provider.dart';
 import 'l10n/app_localizations.dart';
 
@@ -100,6 +101,10 @@ class _MyAppState extends State<MyApp> {
             GoRoute(
               path: 'register-patient',
               builder: (context, state) => const PatientRegistrationScreen(),
+            ),
+            GoRoute(
+              path: 'announcements',
+              builder: (context, state) => const AnnouncementsManagementScreen(),
             ),
           ],
         ),
